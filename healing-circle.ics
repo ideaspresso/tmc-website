@@ -27,12 +27,12 @@ DTSTART;TZID=Australia/Melbourne:20261102T200000
 DTEND;TZID=Australia/Melbourne:20261102T204000
 RRULE:FREQ=MONTHLY;BYDAY=1MO;UNTIL=20291002T000000Z
 SUMMARY:Free Healing Circle — The Meditation Community
-LOCATION:https://zoom.us/j/93398960175?pwd=bdaETnl8lTpfs9qkQMuaYRbX9heXYO.1
+LOCATION:https://zoom.us/j/91486153355?pwd=yd1LHVLed9mYGatYGLqJma6qiVKwTt.1
 URL:https://themeditationcommunity.org/healing-circles
-DESCRIPTION:Join on Zoom: https://zoom.us/j/93398960175?pwd=bdaETnl8lTpfs9q
- kQMuaYRbX9heXYO.1\nMeeting ID: 933 9896 0175\nPasscode: 951766\n\nPlease j
- oin a few minutes early and find a quiet\, comfortable place.\n\nMore info
- rmation: https://themeditationcommunity.org/healing-circles
+DESCRIPTION:Join on Zoom: https://zoom.us/j/91486153355?pwd=yd1LHVLed9mYGat
+ YGLqJma6qiVKwTt.1\nMeeting ID: 914 8615 3355\n\nPlease join a few minutes
+ early and find a quiet\, comfortable place.\n\nMore information: https://t
+ hemeditationcommunity.org/healing-circles
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Healing Circle begins in 30 minutes

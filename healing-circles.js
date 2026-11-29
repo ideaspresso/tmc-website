@@ -4,9 +4,8 @@
 
 // HEALING CIRCLE SETTINGS — if the Zoom meeting changes, update these AND healing-circle.ics
 const HEALING_CIRCLE = {
-  joinUrl: "https://zoom.us/j/93398960175?pwd=bdaETnl8lTpfs9qkQMuaYRbX9heXYO.1",
-  meetingId: "933 9896 0175",
-  passcode: "951766",
+  joinUrl: "https://zoom.us/j/91486153355?pwd=yd1LHVLed9mYGatYGLqJma6qiVKwTt.1",
+  meetingId: "914 8615 3355",
   timeZone: "Australia/Melbourne",
   startHour: 20, startMinute: 0,   // 8.00 in the evening, Melbourne time
   durationMinutes: 40,
@@ -243,7 +242,7 @@ const HEALING_CIRCLE = {
     const endHour = Math.floor(endMinutesTotal / 60), endMinute = endMinutesTotal % 60;
     const end = `${next.year}${pad2(next.month)}${pad2(next.day)}T${pad2(endHour)}${pad2(endMinute)}00`;
 
-    const details = `Join on Zoom: ${HEALING_CIRCLE.joinUrl}\nMeeting ID: ${HEALING_CIRCLE.meetingId}\nPasscode: ${HEALING_CIRCLE.passcode}\n\nMore information: https://themeditationcommunity.org/healing-circles`;
+    const details = `Join on Zoom: ${HEALING_CIRCLE.joinUrl}\nMeeting ID: ${HEALING_CIRCLE.meetingId}\n\nMore information: https://themeditationcommunity.org/healing-circles`;
 
     const params = [
       ["action", "TEMPLATE"],
@@ -282,7 +281,6 @@ const HEALING_CIRCLE = {
     $("#hcFirstName").textContent = name;
     $("#hcZoomBtn").href = HEALING_CIRCLE.joinUrl;
     $("#hcMeetingId").textContent = HEALING_CIRCLE.meetingId;
-    $("#hcPasscode").textContent = HEALING_CIRCLE.passcode;
     $("#hcGoogleCalBtn").href = buildGoogleCalendarLink(nextCircle);
     if (formWrap) formWrap.hidden = true;
     if (panelWrap) panelWrap.hidden = false;
