@@ -128,7 +128,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 /* sheen */
 .btn-primary::after {
   content: ""; position: absolute; top: 0; bottom: 0; width: 40%; z-index: -1;
-  left: -60%; border-radius: inherit;
+  left: -60%; border-radius: inherit; pointer-events: none;
   background: linear-gradient(105deg, transparent, rgba(255,255,255,.55), transparent);
   transition: left .6s var(--ease-out);
 }
