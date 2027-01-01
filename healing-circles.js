@@ -136,94 +136,9 @@ const HEALING_CIRCLE = {
     return null;
   }
 
-  // Compute the offset (minutes) such that Melbourne local time = UTC + offset, at a given instant.
-  function tzOffsetMinutes(date, timeZone) {
-    const dtf = new Intl.DateTimeFormat("en-US", {
-      timeZone, hourCycle: "h23",
-      year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", second: "2-digit"
-    });
-    const p = dtf.formatToParts(date).reduce((a, x) => { a[x.type] = x.value; return a; }, {});
-    const asUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
-    return (asUTC - date.getTime()) / 60000;
-  }
-
-  // Convert a Melbourne wall-clock date/time into an absolute UTC Date, without a library.
-  function melbourneWallTimeToUTC(year, month, day, hour, minute) {
-    const guess = Date.UTC(year, month - 1, day, hour, minute, 0);
-    let offset = tzOffsetMinutes(new Date(guess), HEALING_CIRCLE.timeZone);
-    let utcMillis = guess - offset * 60000;
-    const offset2 = tzOffsetMinutes(new Date(utcMillis), HEALING_CIRCLE.timeZone);
-    if (offset2 !== offset) utcMillis = guess - offset2 * 60000;
-    return new Date(utcMillis);
-  }
-
   function pad2(n) { return String(n).padStart(2, "0"); }
 
-  // "8.00pm" style 12-hour clock text.
-  function clockText(hour, minute) {
-    const h12 = ((hour + 11) % 12) + 1;
-    const mm = minute === 0 ? "00" : pad2(minute);
-    const ampm = hour < 12 ? "am" : "pm";
-    return `${h12}.${mm}${ampm}`;
-  }
-
-  // "8.00pm to 8.40pm" — the Melbourne/Sydney start and end time of every circle.
-  function melbourneTimeRangeText() {
-    const endMinutesTotal = HEALING_CIRCLE.startHour * 60 + HEALING_CIRCLE.startMinute + HEALING_CIRCLE.durationMinutes;
-    const endHour = Math.floor(endMinutesTotal / 60) % 24;
-    const endMinute = endMinutesTotal % 60;
-    return `${clockText(HEALING_CIRCLE.startHour, HEALING_CIRCLE.startMinute)} to ${clockText(endHour, endMinute)}`;
-  }
-
-  function buildDateText(next) {
-    if (!next) return "";
-    return `Monday ${next.day} ${MONTHS[next.month - 1]}`;
-  }
-
-  function buildDateTimeText(next) {
-    const d = buildDateText(next);
-    return d ? `${d}, ${melbourneTimeRangeText()}` : "";
-  }
-
-  function buildNextCircleText(next) {
-    const dt = buildDateTimeText(next);
-    return dt ? `Next circle: ${dt}` : "";
-  }
-
-  function buildLocalTimeText(next) {
-    if (!next) return "";
-    const startUTC = melbourneWallTimeToUTC(next.year, next.month, next.day, HEALING_CIRCLE.startHour, HEALING_CIRCLE.startMinute);
-    const melbourneOffset = tzOffsetMinutes(startUTC, HEALING_CIRCLE.timeZone);
-    const visitorOffset = -startUTC.getTimezoneOffset();
-    if (visitorOffset === melbourneOffset) return "";
-    const fmt = new Intl.DateTimeFormat(undefined, {
-      weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit"
-    });
-    return `That is ${fmt.format(startUTC)} where you are.`;
-  }
-
-  function renderNextCircle(el, next) {
-    if (!el) return;
-    if (!next) { el.textContent = ""; return; }
-    const local = buildLocalTimeText(next);
-    el.innerHTML = buildNextCircleText(next) + (local ? `<span class="hc-local">${local}</span>` : "");
-  }
-
-  // Hero details card: date/time and visitor-local-time go in separate elements.
-  function renderNextCircleCard(dateEl, localEl, next) {
-    if (!dateEl) return;
-    dateEl.textContent = buildDateTimeText(next);
-    if (localEl) {
-      const local = buildLocalTimeText(next);
-      localEl.textContent = local;
-      localEl.hidden = !local;
-    }
-  }
-
   const nextCircle = findNextCircle();
-  renderNextCircleCard($("#hcNextCircleHero"), $("#hcNextCircleHeroLocal"), nextCircle);
-  renderNextCircle($("#hcNextCirclePanel"), nextCircle);
 
   $$("[data-scroll-register]").forEach((a) => {
     a.addEventListener("click", (e) => {
